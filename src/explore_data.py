@@ -80,3 +80,40 @@ print("Count of negative profits: ", (orders_df['Profit'] < 0).sum())
 
 # Count records where the ship data is earlier than the order date
 print("Count of invalid shipping dates: ", (orders_df['Ship Date'] < orders_df['Order Date']).sum())
+
+# Exploratory Statistical Analysis
+
+# Generate descriptive statistics for key numerical columns
+print("Descriptive statistics: \n", orders_df[['Sales', 'Quantity', 'Discount', 'Profit']].describe())
+
+# Business KPIs
+
+# Calculate total sales
+sales_total = orders_df['Sales'].sum()
+print(f"Total Sales: ${sales_total:,.2f}")
+
+# Calculate total profit
+profit_total = orders_df['Profit'].sum()
+print(f"Total Profit: ${profit_total:,.2f}")
+
+# Calculate total quantity sold
+quantity_total = orders_df['Quantity'].sum()
+print(f"Total Quantity Sold: {quantity_total:,}")
+
+# Calculate average discount
+discount_avg = orders_df['Discount'].mean()
+print(f"Average Discount: {discount_avg:.2%}")
+
+# Derived Business KPIs
+
+# Calculate overall profit margin
+profit_margin = profit_total / sales_total
+print(f"Overall Profit Margin: {profit_margin:.2%}")
+
+# Calculate average order value
+order_value_avg = sales_total / orders_df['Order ID'].nunique()
+print(f"Average Order Value: ${order_value_avg:,.2f}")
+
+# Calculate percentage of unprofitable line items
+unprofitable_items_percentage = (orders_df['Profit'] < 0).sum() / orders_df.shape[0]
+print(f"Percentage of Unprofitable Line Items: {unprofitable_items_percentage:.2%}")
